@@ -46,8 +46,20 @@ document.querySelectorAll('[data-insta]').forEach((el) => {
 
 const busca = encodeURIComponent(SITE.mapsBusca);
 document.querySelectorAll('[data-maps]').forEach((el) => abrirFora(el, `https://www.google.com/maps/search/?api=1&query=${busca}`));
-const mapa = document.querySelector('.map iframe');
-if (mapa) mapa.src = `https://www.google.com/maps?q=${busca}&output=embed`;
+const mapa = document.querySelector('.map');
+if (mapa && SITE.mapaEmbed) {
+  mapa.querySelector('iframe').src = SITE.mapaEmbed;
+} else if (mapa) {
+  // Sem o código do Google Maps: mostra um cartão com foto e botão no lugar do mapa
+  mapa.innerHTML = `
+    <a class="map-card" href="https://www.google.com/maps/search/?api=1&query=${busca}" target="_blank" rel="noopener">
+      <img src="assets/images/treino-tatame.jpg" alt="Tatame da Gracie Barra Itatiba" loading="lazy" />
+      <span class="map-card-info">
+        <b>${SITE.endereco}</b>
+        <span class="btn btn-red">Abrir no Google Maps</span>
+      </span>
+    </a>`;
+}
 
 const linkAvaliacoes = SITE.google.link || `https://www.google.com/maps/search/?api=1&query=${busca}`;
 document.querySelectorAll('[data-avaliacoes]').forEach((el) => abrirFora(el, linkAvaliacoes));
