@@ -151,7 +151,7 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 .hero-bg {
   position: absolute;
   inset: 0;
-  background: url('../images/treino-tatame.webp') center 60% / cover no-repeat;
+  background: url('../images/tatame-frente.webp') center 65% / cover no-repeat;
   animation: zoom-lento 24s ease-out both;
 }
 .hero::before {
@@ -613,3 +613,7 @@ img.focus-top { object-position: center 4%; }
 .not-found h1 { margin-top: 12px; font-size: clamp(2rem, 4.4vw, 3rem); }
 .not-found .lead { margin: 16px auto 0; }
 .not-found .actions { justify-content: center; }
+
+/* Foto deitada dentro do split (ex.: treino na home) */
+.split-media.is-wide img { aspect-ratio: 4 / 3; object-position: center; }
+.split + .facts { margin-top: clamp(48px, 6vw, 72px); }
