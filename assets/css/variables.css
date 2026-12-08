@@ -1,0 +1,24 @@
+:root {
+  /* Cores da escola: vermelho GB, azul do tatame, amarelo kids */
+  --red: #d7261e;
+  --red-dark: #b31c15;
+  --blue: #123d8f;
+  --blue-tatame: #1f5fd1;
+  --yellow: #f6c600;
+
+  --ink: #17181c;
+  --ink-soft: #4a4c55;
+  --paper: #ffffff;
+  --cream: #f6f3ee;
+  --line: #e4dfd7;
+
+  /* Tipografia */
+  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Print', cursive;
+
+  /* Layout */
+  --container: 1160px;
+  --header-h: 76px;
+  --radius: 18px;
+  --radius-sm: 10px;
+}
