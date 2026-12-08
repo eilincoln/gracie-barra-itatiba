@@ -1,0 +1,11 @@
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Material de trabalho (contrato, fotos originais etc.) — nunca vai pro repo
+originais/
+*.pdf
