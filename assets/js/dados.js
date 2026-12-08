@@ -1,26 +1,21 @@
 /* =========================================================
    DADOS DO SITE — edite só este arquivo para atualizar
-   contatos, horários, planos e Pix.
+   contatos, horários e planos.
    ========================================================= */
 
 const SITE = {
   // WhatsApp com DDI + DDD, só números
-  whatsapp: '5511940322912',
-  whatsappExibicao: '(11) 94032-2912',
+  whatsapp: '5511997182811',
+  whatsappExibicao: '(11) 99718-2811',
 
   mensagemPadrao: 'Olá! Vim pelo site e gostaria de agendar uma aula experimental de Jiu-Jitsu.',
 
   instagramEscola: 'gracie_itatiba',
   instagramProfessor: 'camargo_bjj10',
 
-  endereco: 'Av. Pedro Mascagni, 580 — Jardim Galetto, Itatiba/SP, 13253-240',
-  mapsBusca: 'Gracie Barra Itatiba, Av. Pedro Mascagni, 580, Itatiba - SP, 13253-240',
+  endereco: 'Av. Pedro Mascagni, 580 — Jardim Galetto, Itatiba/SP, 13253-140',
+  mapsBusca: 'Av. Pedro Mascagni, 580 - Jardim Galetto, Itatiba - SP, 13253-140',
 
-  pix: {
-    chave: '',              // TODO: CPF, CNPJ, e-mail, telefone (+5511...) ou chave aleatória
-    nome: 'GRACIE BARRA ITATIBA', // nome do titular (até 25 caracteres, sem acento)
-    cidade: 'ITATIBA',      // até 15 caracteres, sem acento
-  },
 };
 
 /* Modalidades — mesmas cores do flyer da grade */
@@ -31,7 +26,7 @@ const CATEGORIAS = {
   barrafit:{ nome: 'BarraFit',       fundo: '#ffffff', texto: '#d7261e', borda: '#d7261e' },
 };
 
-/* Grade semanal (flyer oficial). dia: 1 = segunda ... 6 = sábado */
+/* Grade semanal (flyer de dez/2026). dia: 1 = segunda ... 6 = sábado */
 const HORARIOS = [
   { dia: 2, hora: '07:10', cat: 'adulto' },
   { dia: 4, hora: '07:10', cat: 'adulto' },
@@ -46,9 +41,7 @@ const HORARIOS = [
   { dia: 3, hora: '15:00', cat: 'adulto' },
 
   { dia: 1, hora: '17:00', cat: 'kids' },
-  { dia: 2, hora: '17:00', cat: 'barrafit' },
   { dia: 3, hora: '17:00', cat: 'kids' },
-  { dia: 4, hora: '17:00', cat: 'barrafit' },
 
   { dia: 1, hora: '18:30', cat: 'adulto' },
   { dia: 2, hora: '18:30', cat: 'kids' },
@@ -57,24 +50,18 @@ const HORARIOS = [
 
   { dia: 5, hora: '19:30', cat: 'adulto' },
 
+  { dia: 1, hora: '20:00', cat: 'barrafit' },
   { dia: 2, hora: '20:00', cat: 'defesa' },
+  { dia: 3, hora: '20:00', cat: 'barrafit' },
   { dia: 4, hora: '20:00', cat: 'adulto' },
 ];
 
-/* Planos — valores do Taggo atual */
-const PLANOS = {
-  adulto: {
-    itens: [
-      { nome: 'Mensal',    valor: 239.90, detalhe: 'Treine todos os dias', obs: 'Sem fidelidade' },
-      { nome: 'Semestral', valor: 199.90, detalhe: 'Treine todos os dias', obs: 'Economia de R$ 240 no período' },
-      { nome: 'Anual',     valor: 169.90, detalhe: 'Treine todos os dias', obs: 'Economia de R$ 840 no ano', destaque: 'Melhor custo' },
-    ],
-  },
-  kids: {
-    itens: [
-      { nome: 'Mensal',    valor: 239.90, detalhe: '2x por semana', obs: 'Sem fidelidade' },
-      { nome: 'Semestral', valor: 199.90, detalhe: '2x por semana', obs: 'Economia de R$ 240 no período' },
-      { nome: 'Anual',     valor: 169.90, detalhe: '2x por semana', obs: 'Economia de R$ 840 no ano', destaque: 'Mais escolhido' },
-    ],
-  },
-};
+/* Planos — valores do contrato (iguais para kids e adulto, sem limite de aulas na semana) */
+const PLANOS = [
+  { nome: 'Mensal',    valor: 259.10, detalhe: 'Treine quantas vezes quiser', obs: 'Sem fidelidade' },
+  { nome: 'Semestral', valor: 215.90, detalhe: 'Treine quantas vezes quiser', obs: 'Fidelidade de 6 meses · economia de R$ 259,20' },
+  { nome: 'Anual',     valor: 183.50, detalhe: 'Treine quantas vezes quiser', obs: 'Fidelidade de 12 meses · economia de R$ 907,20', destaque: 'Melhor custo' },
+];
+
+/* Plano familiar — a partir de 3 pessoas da mesma família */
+const PLANO_FAMILIAR = { valor: 150.00, minimo: 3 };

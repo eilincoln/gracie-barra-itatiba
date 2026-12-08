@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horários e planos | Gracie Barra Itatiba</title>
+  <meta name="description" content="Grade de horários e planos da Gracie Barra Itatiba. Aulas de segunda a sábado, plano mensal, semestral, anual e familiar." />
+  <meta property="og:title" content="Horários e planos | Gracie Barra Itatiba" />
+  <meta property="og:description" content="Grade de horários e planos da Gracie Barra Itatiba. Aulas de segunda a sábado, plano mensal, semestral, anual e familiar." />
+  <meta property="og:image" content="assets/images/tatame.jpg" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="assets/images/logo-gb-itatiba.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700;800&family=Barlow+Semi+Condensed:wght@600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/variables.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+
+<body>
+
+  <div data-header></div>
+
+  <main>
+
+    <section class="page-top">
+      <div class="container">
+        <span class="label">Horários e planos</span>
+        <h1>Horários e planos</h1>
+        <p class="lead">Aulas de segunda a sábado. Na dúvida sobre qual turma escolher, chama no WhatsApp que a gente ajuda.</p>
+      </div>
+    </section>
+
+    <!-- ============ GRADE ============ -->
+    <section class="section">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2>Grade da semana</h2>
+          <div class="legend"></div>
+        </header>
+
+        <div class="board">
+          <table class="schedule-table"></table>
+        </div>
+
+        <div class="schedule-mobile">
+          <div class="day-tabs" role="tablist" aria-label="Dia da semana"></div>
+          <div class="day-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLANOS ============ -->
+    <section class="section section-soft">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <h2>Planos</h2>
+          <p class="lead">
+            O valor é o mesmo para kids e adulto, e você pode treinar quantas vezes quiser na semana,
+            dentro da grade. Nos planos semestral e anual, o valor é por mês.
+          </p>
+        </header>
+
+        <div class="plans" data-reveal></div>
+
+        <div class="plans-info">
+          <div class="plan-family">
+            <h3>Plano familiar</h3>
+            <p>
+              <span data-familiar>R$ 150,00</span> por pessoa, a partir de 3 pessoas da mesma família.
+              O prazo (mensal, semestral ou anual) vocês escolhem na matrícula.
+            </p>
+            <a data-wa="Olá! Vim pelo site e quero saber do plano familiar." class="link-arrow">Perguntar sobre o plano familiar</a>
+          </div>
+          <div>
+            <h3>Como fazer a matrícula</h3>
+            <p>
+              Primeiro você faz a aula experimental, que é grátis. Gostou? Conversa com o professor
+              no final da aula, escolhe o plano e acerta a matrícula direto com ele.
+            </p>
+            <a href="primeira-aula.html" class="link-arrow">Como funciona a primeira aula</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chamada final -->
+    <section class="cta">
+      <div class="container">
+        <div>
+          <h2>Vem fazer uma aula com a gente</h2>
+          <p>A primeira aula é grátis e o kimono a gente empresta. É só chamar no WhatsApp e escolher o melhor dia.</p>
+        </div>
+        <a data-wa class="btn btn-light btn-lg">Agendar aula grátis</a>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-footer></div>
+
+  <dialog class="lightbox" aria-label="Foto ampliada">
+    <button class="lightbox-close" aria-label="Fechar">×</button>
+    <img alt="" />
+  </dialog>
+
+  <script src="assets/js/dados.js"></script>
+  <script src="assets/js/layout.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

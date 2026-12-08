@@ -1,5 +1,6 @@
 /* =========================================================
-   Interações do site — menu, WhatsApp, grade, planos e Pix
+   Interações do site — menu, WhatsApp, grade e planos.
+   Cada bloco só roda se a página tiver o elemento dele.
    ========================================================= */
 
 const DIAS = ['', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -45,7 +46,8 @@ document.querySelectorAll('[data-insta]').forEach((el) => {
 
 const busca = encodeURIComponent(SITE.mapsBusca);
 document.querySelectorAll('[data-maps]').forEach((el) => abrirFora(el, `https://www.google.com/maps/search/?api=1&query=${busca}`));
-document.querySelector('.map iframe').src = `https://www.google.com/maps?q=${busca}&output=embed`;
+const mapa = document.querySelector('.map iframe');
+if (mapa) mapa.src = `https://www.google.com/maps?q=${busca}&output=embed`;
 
 document.querySelectorAll('[data-endereco]').forEach((el) => (el.textContent = SITE.endereco));
 document.querySelectorAll('[data-fone]').forEach((el) => (el.textContent = SITE.whatsappExibicao));
@@ -120,91 +122,79 @@ function renderAbasDias() {
   renderDia(hoje >= 1 && hoje <= 6 ? hoje : 1);
 }
 
-renderLegenda();
-renderTabela();
-renderAbasDias();
+if (document.querySelector('.schedule-table')) {
+  renderLegenda();
+  renderTabela();
+  renderAbasDias();
+}
 
 /* ---------- Planos ---------- */
-function renderPlanos(tipo) {
-  document.querySelectorAll('.plan-switch button').forEach((b) => {
-    b.setAttribute('aria-pressed', b.dataset.tipo === tipo);
-  });
-
-  document.querySelector('.plans-grid').innerHTML = PLANOS[tipo].itens.map((p, i) => {
+const gradePlanos = document.querySelector('.plans');
+if (gradePlanos) {
+  gradePlanos.innerHTML = PLANOS.map((p) => {
     const [reais, centavos] = p.valor.toFixed(2).split('.');
-    const titulo = `${p.nome} ${tipo === 'kids' ? 'Kids' : 'Adulto'}`;
     return `
       <article class="plan ${p.destaque ? 'is-featured' : ''}">
-        ${p.destaque ? `<span class="plan-badge">${p.destaque}</span>` : ''}
-        <h3>${p.nome}</h3>
-        <p class="plan-detail">${p.detalhe}</p>
+        <h3>${p.nome}${p.destaque ? ` <span class="plan-badge">${p.destaque}</span>` : ''}</h3>
         <p class="plan-price">R$ <strong>${reais}</strong>,${centavos}<span>/mês</span></p>
         <p class="plan-obs">${p.obs}</p>
-        <div class="plan-actions">
-          <a class="btn ${p.destaque ? 'btn-red' : 'btn-dark'}" target="_blank" rel="noopener"
-             href="${linkWhats(`Olá! Vim pelo site e tenho interesse no plano ${titulo} (${brl(p.valor)}/mês).`)}">Quero esse plano</a>
-          <button class="btn btn-line" data-pix="${tipo}:${i}">Pagar com Pix</button>
-        </div>
       </article>`;
   }).join('');
 }
 
-document.querySelector('.plan-switch').addEventListener('click', (e) => {
-  const btn = e.target.closest('button');
-  if (btn) renderPlanos(btn.dataset.tipo);
+document.querySelectorAll('[data-familiar]').forEach((el) => (el.textContent = brl(PLANO_FAMILIAR.valor)));
+document.querySelectorAll('[data-preco-min]').forEach((el) => {
+  el.textContent = brl(Math.min(...PLANOS.map((p) => p.valor)));
 });
-renderPlanos('adulto');
 
-/* ---------- Modal Pix ---------- */
-const modal = document.querySelector('.pix-modal');
+/* ---------- Animações ao rolar a página ---------- */
+const semMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function abrirPix(tipo, indice) {
-  const plano = PLANOS[tipo].itens[indice];
-  const titulo = `${plano.nome} ${tipo === 'kids' ? 'Kids' : 'Adulto'}`;
-
-  modal.querySelector('.pix-plan').textContent = `Plano ${titulo}`;
-  modal.querySelector('.pix-value').textContent = brl(plano.valor);
-
-  const area = modal.querySelector('.pix-body');
-  if (!SITE.pix.chave) {
-    area.innerHTML = '<p class="pix-warning">A chave Pix ainda não foi configurada. Chama a gente no WhatsApp que passamos os dados de pagamento.</p>';
-  } else {
-    const payload = gerarPayloadPix({ ...SITE.pix, valor: plano.valor, descricao: `Mensalidade ${titulo}` });
-    const qr = qrcode(0, 'M');
-    qr.addData(payload);
-    qr.make();
-    area.innerHTML = `
-      <div class="pix-qr">${qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true })}</div>
-      <p class="pix-hint">Abra o app do banco e escaneie o código, ou copie o Pix Copia e Cola:</p>
-      <textarea class="pix-code" readonly rows="3" aria-label="Código Pix Copia e Cola">${payload}</textarea>
-      <button class="btn btn-red btn-block pix-copy">Copiar código Pix</button>`;
-  }
-
-  modal.querySelector('.pix-receipt').href =
-    linkWhats(`Olá! Acabei de pagar o plano ${titulo} (${brl(plano.valor)}) via Pix. Segue o comprovante:`);
-  modal.showModal();
+function contar(el) {
+  const fim = Number(el.dataset.count);
+  if (semMovimento) return;
+  const inicio = performance.now();
+  const duracao = 1400;
+  const passo = (agora) => {
+    const t = Math.min((agora - inicio) / duracao, 1);
+    const valor = Math.round(fim * (1 - Math.pow(1 - t, 3)));
+    el.textContent = valor.toLocaleString('pt-BR');
+    if (t < 1) requestAnimationFrame(passo);
+  };
+  requestAnimationFrame(passo);
 }
 
-document.addEventListener('click', (e) => {
-  const gatilho = e.target.closest('[data-pix]');
-  if (gatilho) {
-    const [tipo, i] = gatilho.dataset.pix.split(':');
-    abrirPix(tipo, Number(i));
-  }
+const observador = new IntersectionObserver((entradas) => {
+  entradas.forEach((entrada) => {
+    if (!entrada.isIntersecting) return;
+    entrada.target.classList.add('is-visible');
+    entrada.target.querySelectorAll('[data-count]').forEach(contar);
+    if (entrada.target.matches('[data-count]')) contar(entrada.target);
+    observador.unobserve(entrada.target);
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
-  const copiar = e.target.closest('.pix-copy');
-  if (copiar) {
-    const codigo = modal.querySelector('.pix-code');
-    navigator.clipboard.writeText(codigo.value).catch(() => {
-      codigo.select();
-      document.execCommand('copy');
+// Elementos lado a lado entram um pouco depois do outro
+document.querySelectorAll('[data-reveal]').forEach((el) => {
+  const irmaos = [...el.parentElement.children].filter((c) => c.hasAttribute('data-reveal'));
+  el.style.transitionDelay = `${Math.min(irmaos.indexOf(el), 4) * 90}ms`;
+  observador.observe(el);
+});
+
+/* ---------- Foto ampliada (galeria) ---------- */
+const lightbox = document.querySelector('.lightbox');
+if (lightbox) {
+  const foto = lightbox.querySelector('img');
+  document.querySelectorAll('[data-zoom]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const img = botao.querySelector('img');
+      foto.src = img.src;
+      foto.alt = img.alt;
+      lightbox.showModal();
     });
-    copiar.textContent = 'Copiado!';
-    setTimeout(() => (copiar.textContent = 'Copiar código Pix'), 2500);
-  }
-});
-
-modal.querySelector('.pix-close').addEventListener('click', () => modal.close());
-modal.addEventListener('click', (e) => {
-  if (e.target === modal) modal.close();
-});
+  });
+  lightbox.querySelector('.lightbox-close').addEventListener('click', () => lightbox.close());
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) lightbox.close();
+  });
+}

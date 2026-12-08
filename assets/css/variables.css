@@ -1,24 +1,27 @@
 :root {
-  /* Cores da escola: vermelho GB, azul do tatame, amarelo kids */
-  --red: #d7261e;
-  --red-dark: #b31c15;
-  --blue: #123d8f;
-  --blue-tatame: #1f5fd1;
-  --yellow: #f6c600;
+  /* Cores da Gracie Barra (as mesmas do site oficial) */
+  --red: #e2211c;
+  --red-dark: #b81611;
+  --navy: #11286d;
+  --navy-dark: #0b1a4a;
 
-  --ink: #17181c;
-  --ink-soft: #4a4c55;
-  --paper: #ffffff;
-  --cream: #f6f3ee;
-  --line: #e4dfd7;
+  /* Cores das turmas na grade (mesmas do flyer da escola) */
+  --kids: #f6c600;
 
-  /* Tipografia */
-  --font: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-hand: 'Caveat', 'Segoe Print', cursive;
+  --ink: #141414;
+  --text: #333333;
+  --muted: #666666;
+  --soft: #f6f6f6;
+  --line: #e5e5e5;
+  --white: #ffffff;
+
+  /* Tipografia: Barlow lembra a DIN dos títulos da GB, Lato é a mesma do texto deles */
+  --font-title: 'Barlow', 'DIN Alternate', 'Arial Narrow', sans-serif;
+  --font-label: 'Barlow Semi Condensed', 'Barlow', sans-serif;
+  --font-text: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Layout */
-  --container: 1160px;
-  --header-h: 76px;
-  --radius: 18px;
-  --radius-sm: 10px;
+  --container: 1180px;
+  --header-h: 80px;
+  --radius: 8px;
 }
