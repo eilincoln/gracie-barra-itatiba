@@ -49,6 +49,11 @@ document.querySelectorAll('[data-maps]').forEach((el) => abrirFora(el, `https://
 const mapa = document.querySelector('.map iframe');
 if (mapa) mapa.src = `https://www.google.com/maps?q=${busca}&output=embed`;
 
+const linkAvaliacoes = SITE.google.link || `https://www.google.com/maps/search/?api=1&query=${busca}`;
+document.querySelectorAll('[data-avaliacoes]').forEach((el) => abrirFora(el, linkAvaliacoes));
+document.querySelectorAll('[data-nota]').forEach((el) => (el.textContent = SITE.google.nota.toFixed(1).replace('.', ',')));
+document.querySelectorAll('[data-total]').forEach((el) => (el.textContent = SITE.google.total));
+
 document.querySelectorAll('[data-endereco]').forEach((el) => (el.textContent = SITE.endereco));
 document.querySelectorAll('[data-fone]').forEach((el) => (el.textContent = SITE.whatsappExibicao));
 document.querySelector('[data-ano]').textContent = new Date().getFullYear();

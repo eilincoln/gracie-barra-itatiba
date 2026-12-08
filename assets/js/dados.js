@@ -16,6 +16,15 @@ const SITE = {
   endereco: 'Av. Pedro Mascagni, 580 — Jardim Galetto, Itatiba/SP, 13253-140',
   mapsBusca: 'Av. Pedro Mascagni, 580 - Jardim Galetto, Itatiba - SP, 13253-140',
 
+  // Avaliações no Google — atualize a nota e o total de vez em quando.
+  // Para o link ir direto às avaliações: no Google Maps, abra a escola, toque em
+  // "Compartilhar", copie o link e cole aqui no lugar do ''.
+  google: {
+    nota: 5.0,
+    total: 59,
+    link: '',
+  },
+
 };
 
 /* Modalidades — mesmas cores do flyer da grade */
