@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eilincoln.github.io/gracie-barra-itatiba/sitemap.xml

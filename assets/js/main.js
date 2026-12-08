@@ -53,7 +53,7 @@ if (mapa && SITE.mapaEmbed) {
   // Sem o código do Google Maps: mostra um cartão com foto e botão no lugar do mapa
   mapa.innerHTML = `
     <a class="map-card" href="https://www.google.com/maps/search/?api=1&query=${busca}" target="_blank" rel="noopener">
-      <img src="assets/images/treino-tatame.jpg" alt="Tatame da Gracie Barra Itatiba" loading="lazy" />
+      <img src="assets/images/treino-tatame.webp" alt="Tatame da Gracie Barra Itatiba" loading="lazy" />
       <span class="map-card-info">
         <b>${SITE.endereco}</b>
         <span class="btn btn-red">Abrir no Google Maps</span>
