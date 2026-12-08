@@ -598,3 +598,6 @@ td .slot + .slot { margin-top: 3px; min-height: 22px; font-size: .8rem; }
   .gallery img { margin-bottom: 8px; }
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* Fotos em que o rosto fica bem no topo (ex.: aluna faixa-roxa) */
+img.focus-top { object-position: center 4%; }
