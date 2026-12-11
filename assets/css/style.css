@@ -354,6 +354,32 @@ h3 { font-size: 1.35rem; font-weight: 700; }
 .checklist b { display: block; color: var(--ink); font-size: 1.1rem; }
 .checklist span { color: var(--muted); }
 
+/* Ícones (Lucide, traço fino) */
+.ico { display: block; width: 24px; height: 24px; flex: none; }
+
+/* "O que levar" com ícone de cada item no lugar do check */
+.checklist-icons li { grid-template-columns: 48px 1fr; gap: 18px; align-items: center; }
+.checklist-icons li::before { content: none; }
+.checklist-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--red); box-shadow: 0 1px 0 var(--line), 0 0 0 1px var(--line); }
+
+/* Ícone ao lado do número em cada passo */
+.steps li { display: grid; grid-template-columns: 1fr auto; align-items: start; }
+.steps li > :not(.step-icon) { grid-column: 1 / -1; }
+.steps li::before { grid-column: 1; }
+.steps .step-icon { grid-column: 2; grid-row: 1; width: 30px; height: 30px; color: var(--navy); opacity: .85; }
+.section-navy .steps .step-icon { color: #fff; }
+
+/* Ícone acima do número nos destaques (150 m², 40 anos…) */
+.facts .fact-icon { width: 28px; height: 28px; margin-bottom: 16px; color: var(--navy); }
+
+/* Ícone antes do título nas listas com divisória e nos blocos de planos */
+.rows .row-icon, .title-icon { display: inline-block; width: 26px; height: 26px; margin-right: 12px; vertical-align: -5px; color: var(--red); }
+.section-navy .rows .row-icon { color: #fff; opacity: .9; }
+
+/* Ícones pequenos no rodapé */
+.footer-contact li { display: flex; align-items: center; gap: 10px; }
+.footer-contact .ico { width: 18px; height: 18px; color: rgba(255, 255, 255, .5); }
+
 /* Citação */
 .quote { max-width: 860px; }
 .quote blockquote {
@@ -496,6 +522,10 @@ td .slot + .slot { margin-top: 3px; min-height: 22px; font-size: .8rem; }
 .contact-list dd { margin-top: 4px; font-size: 1.2rem; color: var(--ink); }
 .contact-list a { text-decoration: none; }
 .contact-list a:hover { color: var(--red); }
+.contact-list div { position: relative; padding-left: 68px; min-height: 48px; }
+.contact-icon { position: absolute; left: 0; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--soft); color: var(--red); transition: background .2s, color .2s; }
+.contact-list div:first-child .contact-icon { top: calc(50% - 10px); }
+.contact-list div:hover .contact-icon { background: var(--red); color: #fff; }
 .map iframe { display: block; width: 100%; height: 100%; min-height: 460px; border: 0; border-radius: var(--radius); }
 .map-card { position: relative; display: block; overflow: hidden; border-radius: var(--radius); color: #fff; text-decoration: none; }
 .map-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s; }
